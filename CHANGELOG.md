@@ -4,6 +4,7 @@ All notable changes to Kiln are listed here. Kiln follows [semantic versioning](
 
 ## Unreleased
 
+- Build pods prefer worker nodes instead of requiring them, so a cluster without worker nodes builds on the control plane instead of queueing forever.
 - Resource samples are stored with the build, so a finished build keeps its Resources card: the chart over the whole run, the average and the peak. Samples are removed with the build.
 - Running builds pick up each new kubelet sample within 5 seconds.
 - Build CPU and memory come from each node's kubelet, verified against the cluster CA. metrics-server does not report pods whose work runs in init containers, so the Resources card and task peaks stayed empty. Kiln needs read access to node stats and network access to the kubelet port; the deploy kit grants both.
