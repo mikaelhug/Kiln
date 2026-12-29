@@ -28,11 +28,12 @@ There are no secrets to prepare: Kiln creates its GitHub App and keeps its crede
 | File | What to set |
 |---|---|
 | `config.yaml` | `KILN_PUBLIC_URL` |
-| `server.yaml` | the image, the `HTTPRoute` parent (`traefik/public`) and hostname; use an `Ingress` instead if you have no Gateway API |
+| `deployment.yaml` | the image for the server |
+| `route.yaml` | the `HTTPRoute` parent (`traefik/public`) and hostname; use an `Ingress` instead if you have no Gateway API |
 | `network-policies.yaml` | the namespace of your ingress controller (`traefik`) that may reach the server, the API server addresses, and your nodes' addresses for the kubelet port |
 | `build-policy.yaml` | the ResourceQuota: at least `KILN_SLOTS` times the requests of your largest build |
 
-**The image.** Pin the server image in `server.yaml` to a release by its digest from the release notes, for example `ghcr.io/mikaelhug/kiln:0.2.1@sha256:…`. Build pods run the same image for Kiln's helper, so the server and helper always match. Every push to Kiln's `main` also publishes `X.Y.(Z+1)-rc.N`, which image automation with a policy such as `>=0.0.0-0` can follow.
+**The image.** Pin the server image in `deployment.yaml` to a release by its digest from the release notes, for example `ghcr.io/mikaelhug/kiln:0.2.1@sha256:…`. Build pods run the same image for Kiln's helper, so the server and helper always match. Every push to Kiln's `main` also publishes `X.Y.(Z+1)-rc.N`, which image automation with a policy such as `>=0.0.0-0` can follow.
 
 **The API server addresses.** Network policies see the address after DNAT, so allow both the service address and the API server's real address. Replace `10.96.0.1` and `192.0.2.10:6443` in `network-policies.yaml` with what these print:
 

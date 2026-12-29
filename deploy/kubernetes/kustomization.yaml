@@ -5,5 +5,8 @@ resources:
   - rbac.yaml
   - build-policy.yaml
   - network-policies.yaml
-  - server.yaml
+  - pvc.yaml
+  - deployment.yaml
+  - service.yaml
+  - route.yaml
   - config.yaml
